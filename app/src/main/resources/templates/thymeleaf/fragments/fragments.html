@@ -7,6 +7,32 @@
     </script>
 </header>
 
+<div th:fragment="fenix-banner">
+    <div id="fenix-banner" class="row-expanded callout-background">
+        <div class="columns small-12 margin-bottom-none text-large callout" style="position: relative; padding-right: 3em;">
+            <p>
+                Expression Atlas remains the home for bulk gene expression. Explore single-cell 
+                data in <a href="/fenix?utm_id=F2601&amp;utm_campaign=fenix_beta_launch&amp;utm_source=gxa&amp;utm_medium=referral&amp;utm_content=gxa_home_banner" target="_blank">FENIX Explorer</a>, 
+                now in public beta.
+            </p>
+            <button class="close-button" aria-label="Dismiss notification" type="button" id="fenix-banner-close" style="position: absolute; top: 0.5em; right: 1em;">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function() {
+            var banner = document.getElementById("fenix-banner");
+            var closeButton = document.getElementById("fenix-banner-close");
+            if (banner && closeButton) {
+                closeButton.addEventListener("click", function() {
+                    banner.style.display = "none";
+                });
+            }
+        })();
+    </script>
+</div>
+
 <div th:fragment="local-masthead">
     <div id="information-banner" style="background: #C5C5C5; font-size: large"></div>
     <div data-sticky-container>
