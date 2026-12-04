@@ -66,6 +66,9 @@
 </div>
 
 <div th:replace="~{fragments/fragments :: global-masthead}"></div>
+<th:block th:if="${content == 'views/home/home_content'}">
+    <div th:replace="~{fragments/fragments :: fenix-banner}"></div>
+</th:block>
 <div th:replace="~{fragments/fragments :: local-masthead}"></div>
 
 <div id="content">
