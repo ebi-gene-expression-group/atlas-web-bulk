@@ -22,6 +22,24 @@
             <p class="gxaBioentityName" th:text="${entityFullName}"></p>
             <p class="gxaBioentitySpecies" th:text="${species}"></p>
             <p class="gxaBioentityDescription" th:text="${bioEntityDescription}"></p>
+            <p id="fenix-gene-link" th:if="${geneId != null}" style="display: none; padding: 6px 14px 10px;">
+                <a th:href="@{~/fenix/search(q=${geneId},utm_id='F2601',utm_campaign='fenix_beta_launch',utm_source='gxa',utm_medium='referral',utm_content='gxa_gene_page')}"
+                   target="_blank" rel="noopener">view this gene on FENIX</a>
+            </p>
+            <script th:if="${geneId != null}" th:inline="javascript">
+                document.addEventListener("DOMContentLoaded", function () {
+                    var geneId = /*[[${geneId}]]*/ "";
+                    var link = document.getElementById("fenix-gene-link");
+                    fetch("/fenix/api/experiments?q=" + encodeURIComponent(geneId) + "&perPage=1")
+                        .then(function (response) { return response.ok ? response.json() : null; })
+                        .then(function (body) {
+                            if (link && body && body.total > 0) {
+                                link.style.display = "block";
+                            }
+                        })
+                        .catch(function () {});
+                });
+            </script>
         </div>
 
         <div th:with="baselineTabClass=${hasBaselineResults and hasDifferentialResults ? 'is-active' :
