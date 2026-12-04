@@ -64,6 +64,8 @@ public class GenePageController extends BioentityPageController {
 
         ImmutableSet<String> experimentTypes = analyticsSearchService.fetchExperimentTypes(identifier);
 
+        model.addAttribute("geneId", identifier);
+
         return super.showBioentityPage(
                 identifier,
                 speciesReferenceName.getName(),
