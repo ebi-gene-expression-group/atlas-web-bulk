@@ -19,8 +19,8 @@
             </h3>
             <p class="gxaFenixSearchCta" style="margin-top: -0.5rem; margin-bottom: 1rem;">
                 Interested in Single Cell? See
-                <a th:href="@{~/fenix/search(q=${searchDescription},utm_id='F2601',utm_campaign='fenix_beta_launch',utm_source='gxa',utm_medium='referral',utm_content='gxa_search_results')}"
-                   target="_blank" rel="noopener">this search on FENIX</a>,
+                <a th:href="@{~/fenix/search(q=${searchDescription},utm_id='F2601',utm_campaign='fenix_beta_launch',utm_source='gxa',utm_medium='referral',utm_content='gxa_search_results_title')}"
+                   target="_blank" rel="noopener">results for <span class="searchterm" th:text="${searchDescription}"></span> on FENIX</a>,
                 the new successor to Single Cell Expression Atlas.
             </p>
         </div>
@@ -30,7 +30,7 @@
             <p class="gxaBioentitySpecies" th:text="${species}"></p>
             <p class="gxaBioentityDescription" th:text="${bioEntityDescription}"></p>
             <p id="fenix-gene-link" th:if="${geneId != null}" style="display: none; padding: 6px 14px 10px;">
-                Explore
+                Interested in Single Cell? Explore
                 <a th:href="@{~/fenix/search(q=${geneId},utm_id='F2601',utm_campaign='fenix_beta_launch',utm_source='gxa',utm_medium='referral',utm_content='gxa_gene_page')}"
                    target="_blank" rel="noopener"
                    th:text="${entityBriefName} + ' on FENIX Explorer'">gene on FENIX Explorer</a>
