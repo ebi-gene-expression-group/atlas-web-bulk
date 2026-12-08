@@ -59,7 +59,7 @@ public class SearchController extends HtmlExceptionHandlingController {
 
         checkArgument(
                 geneQuery.isNotEmpty() || conditionQuery.isNotEmpty(),
-                "Please specify a gene query or a condition query.");
+                "Please specify a geneQuery or a conditionQuery request parameters");
 
         Species species = speciesFactory.create(speciesString);
 

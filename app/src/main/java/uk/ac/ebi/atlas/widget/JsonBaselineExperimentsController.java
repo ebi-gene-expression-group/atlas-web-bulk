@@ -58,7 +58,7 @@ public final class JsonBaselineExperimentsController extends JsonExceptionHandli
             @RequestParam(value = "species", required = false, defaultValue = "") String speciesString,
             Model model) {
         Preconditions.checkState(!(geneQuery.isEmpty() && conditionQuery.isEmpty()),
-                "Please specify a gene query or a condition query");
+                "Please specify a geneQuery or a conditionQuery request parameters");
 
         Species species = speciesInferrer.inferSpecies(geneQuery, conditionQuery, speciesString);
 

@@ -103,6 +103,12 @@ kubectl apply -f jenkins/ebi-proxy-configmap.yaml
 
 Pods reference this via `envFrom.configMapRef` (`ebi-proxy` in `gxa-jenkins`).
 
+The fallback cluster uses `hx-wwwcache`. Apply that ConfigMap with the `fg-fallback` context:
+
+```bash
+kubectl --context fg-fallback apply -f jenkins/ebi-proxy-configmap-fallback.yaml
+```
+
 ### 2. Create the Gradle PVC
 
 ```bash
