@@ -1,0 +1,30 @@
+# Outbound proxy for Jenkins agent pods on fg-fallback (hx-wp-webadmin-121).
+# Namespace gxa-jenkins. The fg-public equivalent is ebi-proxy-configmap.yaml.
+#
+# Interim record until this is part of a Helm chart.
+#
+# Apply:
+#   kubectl --context=fg-fallback apply -f jenkins/ebi-proxy-configmap-fallback.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ebi-proxy
+  namespace: gxa-jenkins
+  labels:
+    app.kubernetes.io/name: gxa-jenkins
+    app.kubernetes.io/component: proxy
+    app.kubernetes.io/managed-by: atlas-web-bulk
+    atlas.ebi.ac.uk/jenkins-integration: fg-fallback
+  annotations:
+    atlas.ebi.ac.uk/description: "HX wwwcache for Jenkins agent pods on fg-fallback"
+    atlas.ebi.ac.uk/source-file: jenkins/ebi-proxy-configmap-fallback.yaml
+data:
+  PROXY_HOST: "hx-wwwcache.ebi.ac.uk"
+  PROXY_PORT: "3128"
+  HTTP_PROXY: "http://hx-wwwcache.ebi.ac.uk:3128"
+  HTTPS_PROXY: "http://hx-wwwcache.ebi.ac.uk:3128"
+  http_proxy: "http://hx-wwwcache.ebi.ac.uk:3128"
+  https_proxy: "http://hx-wwwcache.ebi.ac.uk:3128"
+  NO_PROXY: "localhost,127.0.0.1,dockerhub.ebi.ac.uk,.ebi.ac.uk,*.cluster.local,*.svc,*.svc.cluster.local,*.gxa-fallback-solrcloud,*.gxa-jenkins"
+  # Java http.nonProxyHosts (pipe-separated; mirrors NO_PROXY plus kubernetes.default)
+  HTTP_NON_PROXY_HOSTS: "localhost|127.0.0.1|dockerhub.ebi.ac.uk|.ebi.ac.uk|*.cluster.local|*.svc|*.svc.cluster.local|kubernetes.default|*.gxa-fallback-solrcloud|*.gxa-jenkins"
