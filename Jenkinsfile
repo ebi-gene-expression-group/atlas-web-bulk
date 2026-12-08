@@ -19,7 +19,7 @@ pipeline {
   agent {
     kubernetes {
       cloud "${params.ENV == 'fallback' ? 'hx-webadmin-121' : 'hh-webadmin-35'}"
-      workspaceVolume dynamicPVC(storageClassName: 'standard-nfs-production', accessModes: 'ReadWriteOnce', requestsSize: '6Gi')
+      workspaceVolume emptyDirWorkspaceVolume(memory: false)
       defaultContainer 'openjdk'
       yamlFile 'jenkins-k8s-pod.yaml'
     }
