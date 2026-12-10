@@ -42,7 +42,7 @@
                     var geneId = /*[[${geneId}]]*/ "";
                     var link = document.getElementById("fenix-gene-link");
                     var searchParams = new URLSearchParams();
-                    searchParams.set("q", "Gene ID:" + geneId);
+                    searchParams.set("gene_id", geneId);
                     searchParams.set("perPage", "1");
                     fetch(`/fenix/api/experiments?${searchParams}`)
                         .then(function (response) { return response.ok ? response.json() : null; })
